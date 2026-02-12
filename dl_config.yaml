@@ -1,0 +1,26 @@
+dataset_name: "laion/laion2B-en-aesthetic"
+total_images_estimate: 51800000
+
+# 5 people run this script with shard_index 0..4.
+num_shards: 5
+# shard_index: 3
+shard_index: <YOUR_INDEX> # CHANGE ME
+
+# Shards are contiguous by dataset order:
+# shard 0 ~ [0, 52M/5), shard 1 ~ [52M/5, 2*52M/5), etc.
+
+# Per-person download goal.
+target_images: 100000 # 100,000 images is a good starting point, aim for 1M total later.
+
+# Total attempt budget from that shard's assigned files. Covers dead links, leave to 10M for now.
+max_records: 10000000
+
+workers: 16 # More is faster, but may face rate limiting from huggingface/your network! Start with 8/16 and go up. For colab start with 4-8.
+
+# leave following as is.
+timeout: 8.0 # timeout for each image download
+progress_every: 100 # how often tqdm progress bar updates
+max_download_bytes: 26214400
+
+# Keep each shard in its own output directory.
+source_dir: "./data/laion2b_aesthetic/shard_{shard_index}/source"

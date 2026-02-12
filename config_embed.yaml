@@ -1,0 +1,15 @@
+dataset_dir: "./data/laion2b_aesthetic/shard_$<YOUR_INDEX>/source" # CHANGE ME
+# shard_index: 3 # CHANGE ME
+shard_index: <YOUR_INDEX> # CHANGE ME
+ 
+batch_size: 256 # Higher == FASTER. But needs to fit in VRAM. Start with 256 and 2x accordingly. 
+# total VRAM needed: 1024 ~~> 8GB, 5000 ~~> 18GB.
+
+images_per_output_file: 10000 # lets keep it at 10k here to simplify file sharing.
+max_embeds: 4000 # OPTIONAL - set max num of embeds from dataset. If not set (null), will do all.
+
+# leave following as is.
+model_name: "openai/clip-vit-base-patch32"
+device: "auto"
+output_file_template: "embeddings/shard_{shard_index}_part_{part_index}.npz"
+image_extensions: [".jpg", ".jpeg", ".png", ".bmp", ".webp", ".tif", ".tiff"]
