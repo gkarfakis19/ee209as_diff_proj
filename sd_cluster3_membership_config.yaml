@@ -1,0 +1,36 @@
+prompt: "Ann Graham Lotz"
+negative_prompt: ""
+model_id: "CompVis/stable-diffusion-v1-4"
+
+# Scalar or list for dense sweep grid.
+# If any of these are lists, the script runs Cartesian product across all values.
+# Sampler names can be short aliases (e.g. euler, euler_a, ddim, dpmpp_2m)
+# or canonical diffusers scheduler names in snake_case.
+sampler: ["euler"]
+steps: [30]
+cfg: [7.5]
+n_seeds: [250]
+
+# Distinct seed sampling.
+seed_sampling_seed: 209
+seed_min: 0
+seed_max: 2147483647
+
+# Runtime options.
+batch_size: 24 # BIGGER --> BETTER, MORE VRAM
+attention: "auto" # auto | xformers | sdpa
+dtype: "fp16" # fp16 | bf16 | fp32
+disable_safety_checker: true
+compile_unet: false
+
+# Ann Graham Lotz calibration assets (bundled with script by default).
+bundle_dir: "./bundled_cluster3_samples"
+criterion: "both" # both | either
+threshold_scale: 1.0
+
+# Logging and outputs.
+report_every: 24
+output_root: "./sd_cluster3_membership_runs"
+sweep_name: "" # optional; empty -> auto timestamped name
+
+# Width/height are hard-fixed to 512x512 in code.
